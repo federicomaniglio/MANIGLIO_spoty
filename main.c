@@ -7,6 +7,8 @@ typedef struct {
     char autore[100];
 } Canzone;
 
+static char *const filename = "../canzoni.dat";
+
 // Funzione per verificare se il file esiste
 int file_esiste(const char *filename) {
     FILE *file = fopen(filename, "r");
@@ -89,8 +91,8 @@ int main(void) {
     Canzone *libreria = NULL;
 
     // Controlliamo se esiste il file e carichiamo la libreria
-    if (file_esiste("canzoni.dat")) {
-        libreria = leggi_libreria("canzoni.dat", &dimensione);
+    if (file_esiste(filename)) {
+        libreria = leggi_libreria(filename, &dimensione);
     } else {
         // Inizializziamo una libreria vuota
         libreria = malloc(sizeof(Canzone) * dimensione);
@@ -108,7 +110,7 @@ int main(void) {
     stampa_libreria(libreria, dimensione);
 
     // Salviamo la libreria su file
-    salva_libreria("canzoni.dat", libreria, dimensione);
+    salva_libreria(filename, libreria, dimensione);
 
     // Liberiamo la memoria
     free(libreria);
